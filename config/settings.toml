@@ -1,0 +1,51 @@
+# Project-wide defaults (non-secret). You can create config/settings.local.toml to override per-machine.
+
+[llm]
+provider = "openrouter" # mock | openrouter | openai | anthropic
+openai_model = "gpt-4o-mini"
+anthropic_model = "claude-3-5-sonnet-20241022"
+openrouter_model = "google/gemini-2.5-flash-lite-preview-09-2025"
+openrouter_temperature = 0.7
+openrouter_max_tokens = 1000
+# Optional headers for OpenRouter requests
+openrouter_site_url = "https://example.com"
+openrouter_app_name = "LLM Trading Agents"
+
+[market]
+tick_interval = 1.0
+volatility_base = 0.02
+trend_strength = 0.001
+trading_hours_start = 9
+trading_hours_end = 16
+timezone = "America/New_York"
+
+[portfolio]
+initial_cash = 1_000_000.0
+max_position_size_pct = 0.2
+max_total_exposure_pct = 0.95
+min_cash_reserve_pct = 0.02
+default_trading_fee = 5.0
+fee_percentage = 0.001
+
+[agent]
+coordination_interval = 30
+decision_timeout = 60
+trader_risk_tolerance = 0.5
+research_update_interval = 300
+risk_check_interval = 60
+market_monitor_interval = 10
+
+[simulation]
+simulation_duration = 1800
+rounds = 20
+trading_symbols = ["AAPL", "GOOGL", "MSFT", "TSLA", "AMZN"]
+log_level = "INFO"
+log_file = "trading_simulation.log"
+save_results = true
+results_dir = "simulation_results"
+cooldown_seconds = 2
+
+# App level
+app_name = "LLM Trading Agents"
+version = "0.2.0"
+debug = false
